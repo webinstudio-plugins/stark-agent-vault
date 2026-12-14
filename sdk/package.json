@@ -1,0 +1,47 @@
+{
+  "name": "@webinstudio/stark-agent-vault",
+  "version": "0.1.0",
+  "description": "Starknet Native Account Abstraction (SNIP-9 / SNIP-12 / AVNU Paymaster) Session-Key x402 AI Agent Spend Guard & Milestone Escrow SDK",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "stark-agent-vault": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --maxWorkers=2",
+    "cli": "node ./dist/cli.js"
+  },
+  "keywords": [
+    "starknet",
+    "cairo",
+    "account-abstraction",
+    "snip-9",
+    "snip-12",
+    "snip-29",
+    "paymaster",
+    "avnu",
+    "x402",
+    "ai-agents",
+    "session-keys",
+    "usdc"
+  ],
+  "author": "Juhan Lee <WebinStudio> (145-65-00656, South Korea)",
+  "license": "MIT",
+  "dependencies": {
+    "starknet": "^10.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

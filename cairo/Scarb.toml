@@ -1,0 +1,20 @@
+[package]
+name = "stark_agent_vault"
+version = "0.1.0"
+edition = "2024_07"
+description = "Starknet Native Account Abstraction Session-Key Policy Vault and Deliverable-Hash Milestone Escrow for Autonomous x402 AI Agents"
+authors = ["Juhan Lee <WebinStudio>"]
+license = "MIT"
+
+[dependencies]
+starknet = "2.9.4"
+
+[dev-dependencies]
+snforge_std = "0.35.0"
+
+[[target.starknet-contract]]
+sierra = true
+casm = true
+
+[scripts]
+test = "snforge test"

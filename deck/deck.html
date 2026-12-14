@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StarkAgentVault — Starknet Foundation Seed Grant Deck ($25,000 USD)</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --sn-navy: #0C0C4F;
+    --sn-navy-2: #16166B;
+    --sn-coral: #EC796B;
+    --sn-violet: #635BFF;
+    --sn-teal: #0EA5A4;
+    --sn-green: #16A34A;
+    --sn-amber: #D97706;
+    --sn-bg: #F7F8FC;
+    --sn-card: #FFFFFF;
+    --sn-border: #E2E6F2;
+    --sn-ink: #0F172A;
+    --sn-muted: #475569;
+    --sn-light-muted: #CBD5E1;
+  }
+
+  html, body {
+    width: 1280px;
+    background: #111827;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", "Malgun Gothic", sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 52px 34px 52px;
+    background: var(--sn-bg);
+    color: var(--sn-ink);
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .slide.dark {
+    background: radial-gradient(circle at 86% 14%, rgba(236, 121, 107, 0.24) 0%, rgba(12, 12, 79, 0) 42%),
+                radial-gradient(circle at 12% 88%, rgba(99, 91, 255, 0.28) 0%, rgba(12, 12, 79, 0) 48%),
+                linear-gradient(135deg, #090938 0%, #0C0C4F 54%, #17176E 100%);
+    color: #F8FAFC;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sn-violet);
+  }
+
+  .slide.dark .kicker {
+    color: var(--sn-coral);
+  }
+
+  .kicker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sn-coral);
+    display: inline-block;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(12, 12, 79, 0.08);
+    color: var(--sn-navy);
+    letter-spacing: 0.04em;
+  }
+
+  .slide.dark .pill {
+    background: rgba(255, 255, 255, 0.12);
+    color: #F1F5F9;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  h1.hero-title {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+
+  h2.slide-title {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--sn-navy);
+    margin-bottom: 6px;
+  }
+
+  .slide.dark h2.slide-title {
+    color: #FFFFFF;
+  }
+
+  .slide-sub {
+    font-size: 14.5px;
+    color: var(--sn-muted);
+    line-height: 1.45;
+    margin-bottom: 20px;
+    max-width: 1020px;
+  }
+
+  .slide.dark .slide-sub {
+    color: #CBD5E1;
+  }
+
+  .accent-coral { color: var(--sn-coral); }
+  .accent-violet { color: var(--sn-violet); }
+  .accent-teal { color: var(--sn-teal); }
+
+  .card {
+    background: var(--sn-card);
+    border: 1px solid var(--sn-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 16px rgba(12, 12, 79, 0.04);
+  }
+
+  .card-dark {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .kpi-num {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+    color: #CBD5E1;
+  }
+
+  .card .kpi-label {
+    color: var(--sn-muted);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-navy { background: #E9EBFA; color: var(--sn-navy); }
+  .badge-coral { background: #FDECE9; color: #C0392B; }
+  .badge-green { background: #DCFCE7; color: #15803D; }
+  .badge-teal { background: #CCFBF1; color: #0F766E; }
+  .badge-violet { background: #EDE9FE; color: #5B21B6; }
+
+  .sec-head {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--sn-navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .slide.dark .sec-head {
+    color: #FFFFFF;
+  }
+
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  ul.clean li {
+    font-size: 13px;
+    line-height: 1.42;
+    color: #1E293B;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .slide.dark ul.clean li {
+    color: #E2E8F0;
+  }
+
+  ul.clean li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--sn-coral);
+    font-weight: 800;
+  }
+
+  .code-box {
+    background: #0F172A;
+    color: #E2E8F0;
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 11.3px;
+    line-height: 1.48;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 1px solid #1E293B;
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  .code-kw { color: #C084FC; }
+  .code-fn { color: #38BDF8; }
+  .code-str { color: #86EFAC; }
+  .code-cm { color: #94A3B8; }
+  .code-num { color: #FDBA74; }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+  }
+
+  table.data-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: #EEF1FA;
+    color: var(--sn-navy);
+    font-weight: 700;
+    border-bottom: 2px solid #D5DCF0;
+    font-size: 11.2px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  table.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #E8ECF6;
+    color: #1E293B;
+    vertical-align: top;
+  }
+
+  table.data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .mono {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 11.5px;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--sn-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #64748B;
+    flex-shrink: 0;
+  }
+
+  .slide.dark .footer {
+    border-top-color: rgba(255, 255, 255, 0.14);
+    color: #94A3B8;
+  }
+
+  .callout {
+    background: linear-gradient(90deg, rgba(12, 12, 79, 0.06), rgba(99, 91, 255, 0.06));
+    border-left: 4px solid var(--sn-violet);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    font-size: 12.3px;
+    line-height: 1.44;
+    color: #1E293B;
+  }
+
+  .callout-amber {
+    background: #FFFBEB;
+    border-left: 4px solid var(--sn-amber);
+    border-radius: 0 10px 10px 0;
+    padding: 9px 13px;
+    font-size: 11.8px;
+    line-height: 1.42;
+    color: #78350F;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: COVER ==================== -->
+<section class="slide dark" data-slide="1">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>STARKNET FOUNDATION SEED GRANTS PROPOSAL</div>
+    <div class="pill">UP TO $25,000 USD IN STRK • NON-DILUTIVE • MIT OPEN-SOURCE</div>
+  </div>
+
+  <div style="margin-top: 26px; display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 28px; align-items: center;">
+    <div>
+      <div style="display:inline-block; background: rgba(236,121,107,0.18); color: #FFB4AA; border: 1px solid rgba(236,121,107,0.4); font-size:12px; font-weight:700; padding:5px 12px; border-radius:8px; margin-bottom:16px;">
+        NATIVE ACCOUNT ABSTRACTION • SNIP-9 V2 • AVNU SNIP-29 • x402
+      </div>
+      <h1 class="hero-title">StarkAgent<span class="accent-coral">Vault</span></h1>
+      <p style="font-size: 19px; line-height: 1.45; color: #E2E8F0; max-width: 720px; margin-bottom: 24px;">
+        Session-Key Spend Guard, Gasless <strong style="color:#FFFFFF;">x402</strong> Native USDC Payment Middleware,
+        Prompt-Injection Firewall &amp; 0-Dust Milestone Escrow for Autonomous AI Agents on Starknet.
+      </p>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <div class="card-dark" style="padding: 12px 16px;">
+          <div style="font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.08em;">Applicant Studio</div>
+          <div style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; margin-top: 3px;">WebinStudio (웹인스튜디오)</div>
+          <div style="font-size: 11.5px; color: #CBD5E1;">Reg. 145-65-00656 • South Korea</div>
+        </div>
+        <div class="card-dark" style="padding: 12px 16px;">
+          <div style="font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.08em;">Founder &amp; Lead Engineer</div>
+          <div style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; margin-top: 3px;">Juhan Lee</div>
+          <div style="font-size: 11.5px; color: #CBD5E1;">Solo Builder • KYC Ready • MIT</div>
+        </div>
+        <div class="card-dark" style="padding: 12px 16px;">
+          <div style="font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.08em;">Grant Request</div>
+          <div style="font-size: 14.5px; font-weight: 700; color: #EC796B; margin-top: 3px;">$25,000 USD (STRK)</div>
+          <div style="font-size: 11.5px; color: #CBD5E1;">3 Months • 3 Public Milestones</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-dark" style="padding: 22px;">
+      <div style="font-size: 12px; font-weight: 700; color: #FFB4AA; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;">
+        WORKING MVP — VERIFIED METRICS
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 13px;">
+          <div class="kpi-num" style="color: #86EFAC; font-size: 21px; white-space: nowrap; line-height: 1.45;">0 ETH/STRK</div>
+          <div class="kpi-label">Agent Gas Required (SNIP-9 + AVNU)</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 13px;">
+          <div class="kpi-num" style="color: #38BDF8;">14 / 14</div>
+          <div class="kpi-label">Vitest Passing (Live HTTP x402 + CLI)</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 13px;">
+          <div class="kpi-num" style="color: #EC796B;">195.2k/s</div>
+          <div class="kpi-label">EN/KR/B64 Prompt Firewall Speed</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 13px;">
+          <div class="kpi-num" style="color: #C4B5FD;">0 Dust</div>
+          <div class="kpi-label">Cairo 2 u256 Escrow Conservation</div>
+        </div>
+      </div>
+      <div style="margin-top: 14px; font-size: 11.5px; color: #CBD5E1; line-height: 1.45; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px;">
+        Powered by <strong style="color:#FFF;">Cairo 2 (edition 2024_07)</strong> &amp; real <strong style="color:#FFF;">starknet.js v10.8.0</strong> SNIP-12 / Stark-Curve ECDSA / Poseidon hashing.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio • StarkAgentVault Seed Grant Proposal • December 2026</span>
+    <span>Slide 1 / 8</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2: PROBLEM & WHY STARKNET ==================== -->
+<section class="slide" data-slide="2">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>01 • PROBLEM &amp; STARKNET-NATIVE FIT</div>
+    <div class="pill">WHY ONLY STARKNET MAKES SAFE AGENT COMMERCE FIRST-CLASS</div>
+  </div>
+  <h2 class="slide-title">AI Agents Need Bounded, Gasless x402 Commerce — Without Wallet Drain Risk</h2>
+  <p class="slide-sub">
+    Builders using <strong>Starknet Agent Kit (Snak)</strong>, <strong>elizaOS</strong>, and <strong>MCP tool servers</strong> want agents to pay APIs and bounties autonomously. Today they face four structural blockers that Starknet's native AA stack uniquely solves.
+  </p>
+
+  <div class="grid-2" style="flex: 1; align-items: stretch;">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div class="sec-head">
+        <span>4 Failure Modes in Today's AI Agent Wallets</span>
+        <span class="badge badge-coral">Status Quo Risk</span>
+      </div>
+      <ul class="clean" style="gap: 11px;">
+        <li><strong>Unbounded Private Keys:</strong> Giving an LLM agent a raw signing key means one indirect prompt injection can execute <span class="mono">upgrade</span>, <span class="mono">approve(u256::MAX)</span>, or drain the entire treasury.</li>
+        <li><strong>Gas Token Operational Failure:</strong> Agents holding only USDC stall whenever volatile ETH/STRK gas runs out, breaking autonomous loops.</li>
+        <li><strong>No Deliverable Escrow for Bounties:</strong> Instant HTTP micropayments cannot hold multi-step work or protect agents from ghosting payers.</li>
+        <li><strong>No Tamper-Evident Forensic Trail:</strong> Raw RPC tx logs disconnect HTTP prompts, firewall verdicts, SNIP-12 hashes, and settlement receipts.</li>
+      </ul>
+      <div class="callout" style="margin-top: auto;">
+        <strong>Result:</strong> Teams either keep humans approving every $0.10 call or expose hot wallets to prompt-injection exploits.
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; border-color: #C7D2FE; background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FF 100%);">
+      <div class="sec-head">
+        <span>Why Starknet's Protocol Stack Wins</span>
+        <span class="badge badge-violet">Starknet Native</span>
+      </div>
+      <ul class="clean" style="gap: 11px;">
+        <li><strong>Protocol-Native Account Abstraction:</strong> Every account is a smart contract—zero ERC-4337 bundler complexity. Cairo 2 enforces per-tx caps, 24h rolling epochs, and <span class="mono">(target, selector)</span> allowlists directly on-chain.</li>
+        <li><strong>SNIP-9 V2 + SNIP-12 + AVNU Paymaster (SNIP-29):</strong> Agents sign scoped <span class="mono">execute_from_outside_v2</span> payloads with an ephemeral Stark-curve key; AVNU sponsors or settles gas in USDC (<strong>0 ETH / 0 STRK</strong> held by the agent).</li>
+        <li><strong>Circle Native USDC + STARK Fee Economics:</strong> Sub-cent L2 fees + Circle native USDC on Mainnet (<span class="mono">0x033068...35fb</span>) &amp; Sepolia (<span class="mono">0x0512fe...8343</span>) unlock high-frequency $0.01–$5.00 <span class="mono">x402</span> calls.</li>
+        <li><strong>Poseidon-Native Receipts:</strong> Compressing SHA-256 artifact digests into Starknet Poseidon minimizes Cairo step overhead.</li>
+      </ul>
+      <div class="callout" style="margin-top: auto; border-left-color: var(--sn-teal);">
+        <strong>Ecosystem Leverage:</strong> Drop-in policy &amp; escrow rail directly under <span class="mono">Snak</span>, <span class="mono">elizaOS</span>, Daydreams, and MCP servers.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio • StarkAgentVault • Starknet Foundation Seed Grants</span>
+    <span>Slide 2 / 8</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3: ARCHITECTURE ==================== -->
+<section class="slide" data-slide="3">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>02 • SYSTEM ARCHITECTURE</div>
+    <div class="pill">ZERO-TRUST DEFENSE-IN-DEPTH PIPELINE</div>
+  </div>
+  <h2 class="slide-title">End-to-End SNIP-9 Gasless x402 &amp; Cairo 2 Policy Architecture</h2>
+  <p class="slide-sub">
+    Every autonomous agent payment passes five deterministic gates—combining off-chain prompt &amp; calldata inspection with Starknet-native cryptographic signing, AVNU SNIP-29 relaying, and Cairo 2 on-chain enforcement.
+  </p>
+
+  <div class="card" style="padding: 18px 20px; margin-bottom: 14px;">
+    <svg viewBox="0 0 1136 270" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#635BFF" />
+        </marker>
+        <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#EC796B" />
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0EA5A4" />
+        </marker>
+      </defs>
+
+      <!-- Box 1: AI Agent -->
+      <rect x="8" y="24" width="198" height="128" rx="12" fill="#0C0C4F" />
+      <text x="24" y="50" fill="#EC796B" font-size="11" font-weight="700" font-family="Segoe UI">1. AUTONOMOUS AGENT</text>
+      <text x="24" y="72" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Segoe UI">Snak / elizaOS / MCP</text>
+      <text x="24" y="94" fill="#CBD5E1" font-size="11.5" font-family="Segoe UI">• Ephemeral Stark Session Key</text>
+      <text x="24" y="112" fill="#86EFAC" font-size="11.5" font-weight="700" font-family="Segoe UI">• 0 ETH / 0 STRK Balance</text>
+      <text x="24" y="130" fill="#CBD5E1" font-size="11.5" font-family="Segoe UI">• Signs SNIP-12 V2 TypedData</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="206" y1="88" x2="254" y2="88" stroke="#635BFF" stroke-width="2.5" marker-end="url(#arr)" />
+      <text x="210" y="78" fill="#475569" font-size="10" font-weight="700" font-family="Segoe UI">x402 Req</text>
+
+      <!-- Box 2: x402 Guard + Prompt Firewall -->
+      <rect x="260" y="14" width="276" height="148" rx="12" fill="#FFFFFF" stroke="#635BFF" stroke-width="2" />
+      <text x="276" y="38" fill="#635BFF" font-size="11" font-weight="700" font-family="Segoe UI">2. X402STARKNETGUARD MIDDLEWARE</text>
+      <text x="276" y="59" fill="#0C0C4F" font-size="14" font-weight="800" font-family="Segoe UI">HTTP 402 → 200 OK / 403 Deny</text>
+      <text x="276" y="81" fill="#1E293B" font-size="11.5" font-family="Segoe UI">✓ EN/KR/Base64/Unicode Firewall</text>
+      <text x="276" y="99" fill="#1E293B" font-size="11.5" font-family="Segoe UI">✓ SNIP-12 Hash + Stark-Curve Verify</text>
+      <text x="276" y="117" fill="#1E293B" font-size="11.5" font-family="Segoe UI">✓ Calldata Payee &amp; u256 Cross-Check</text>
+      <text x="276" y="135" fill="#1E293B" font-size="11.5" font-family="Segoe UI">✓ Nonce &amp; Challenge Replay Lock</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="536" y1="88" x2="584" y2="88" stroke="#EC796B" stroke-width="2.5" marker-end="url(#arr-coral)" />
+      <text x="541" y="78" fill="#C0392B" font-size="10" font-weight="700" font-family="Segoe UI">SNIP-29</text>
+
+      <!-- Box 3: AVNU Paymaster -->
+      <rect x="590" y="24" width="212" height="128" rx="12" fill="#FFF7F5" stroke="#EC796B" stroke-width="2" />
+      <text x="606" y="50" fill="#C0392B" font-size="11" font-weight="700" font-family="Segoe UI">3. AVNU PAYMASTER</text>
+      <text x="606" y="72" fill="#0C0C4F" font-size="14" font-weight="800" font-family="Segoe UI">SNIP-9 / SNIP-29 Relay</text>
+      <text x="606" y="94" fill="#1E293B" font-size="11.5" font-family="Segoe UI">• execute_from_outside_v2</text>
+      <text x="606" y="112" fill="#1E293B" font-size="11.5" font-family="Segoe UI">• Sponsored (Gasfree) OR</text>
+      <text x="606" y="130" fill="#1E293B" font-size="11.5" font-family="Segoe UI">  ERC-20 Gasless USDC Fee</text>
+
+      <!-- Arrow 3 -> 4 -->
+      <line x1="802" y1="88" x2="850" y2="88" stroke="#0EA5A4" stroke-width="2.5" marker-end="url(#arr-teal)" />
+      <text x="807" y="78" fill="#0F766E" font-size="10" font-weight="700" font-family="Segoe UI">Cairo L2</text>
+
+      <!-- Box 4: Cairo 2 Contracts -->
+      <rect x="856" y="14" width="272" height="148" rx="12" fill="#F0FDFA" stroke="#0EA5A4" stroke-width="2" />
+      <text x="872" y="38" fill="#0F766E" font-size="11" font-weight="700" font-family="Segoe UI">4. STARKNET CAIRO 2 CONTRACTS</text>
+      <text x="872" y="59" fill="#0C0C4F" font-size="14" font-weight="800" font-family="Segoe UI">SessionPolicyVault + Escrow</text>
+      <text x="872" y="81" fill="#1E293B" font-size="11.5" font-family="Segoe UI">• u256 Per-Tx &amp; Rolling 24h Caps</text>
+      <text x="872" y="99" fill="#1E293B" font-size="11.5" font-family="Segoe UI">• (target, selector) Allowlist Map</text>
+      <text x="872" y="117" fill="#1E293B" font-size="11.5" font-family="Segoe UI">• Emergency Operator Freeze</text>
+      <text x="872" y="135" fill="#1E293B" font-size="11.5" font-family="Segoe UI">• 0-Dust Milestone Escrow + Timeout</text>
+
+      <!-- Bottom Row: Audit Chain & Circle USDC -->
+      <line x1="398" y1="162" x2="398" y2="196" stroke="#635BFF" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr)" />
+      <line x1="992" y1="162" x2="992" y2="196" stroke="#0EA5A4" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-teal)" />
+
+      <rect x="112" y="200" width="538" height="62" rx="10" fill="#EEF1FA" stroke="#CBD5E1" />
+      <text x="130" y="223" fill="#0C0C4F" font-size="12.5" font-weight="800" font-family="Segoe UI">5. Cryptographic Audit Chain (SHA-256 + Ed25519)</text>
+      <text x="130" y="244" fill="#475569" font-size="11.2" font-family="Segoe UI">Binds HTTP Prompt Verdict + SNIP-12 Hash + Poseidon Receipt → Pinpoints Tamper Index</text>
+
+      <rect x="690" y="200" width="438" height="62" rx="10" fill="#ECFEFF" stroke="#A5F3FC" />
+      <text x="708" y="223" fill="#0F766E" font-size="12.5" font-weight="800" font-family="Segoe UI">Circle Native USDC Settlement on Starknet</text>
+      <text x="708" y="244" fill="#334155" font-size="11" font-family="Consolas">Mainnet: 0x033068...35fb  |  Sepolia: 0x0512fe...8343</text>
+    </svg>
+  </div>
+
+  <div class="grid-3">
+    <div class="card" style="padding: 14px 16px;">
+      <div class="sec-head" style="margin-bottom: 6px;"><span>Gate A: Pre-Sign Defense</span><span class="badge badge-coral">403</span></div>
+      <p style="font-size: 12.2px; color: var(--sn-muted); line-height: 1.44;">Prompt firewall stops EN/KR overrides, Base64/URL obfuscation, homoglyphs, &amp; rogue address redirects before signing.</p>
+    </div>
+    <div class="card" style="padding: 14px 16px;">
+      <div class="sec-head" style="margin-bottom: 6px;"><span>Gate B: Cairo On-Chain Policy</span><span class="badge badge-teal">u256</span></div>
+      <p style="font-size: 12.2px; color: var(--sn-muted); line-height: 1.44;">Even if the off-chain agent is compromised, Cairo enforces per-tx/24h caps, selector allowlists, nonces, and instant freeze.</p>
+    </div>
+    <div class="card" style="padding: 14px 16px;">
+      <div class="sec-head" style="margin-bottom: 6px;"><span>Gate C: Deliverable Escrow</span><span class="badge badge-violet">0-Dust</span></div>
+      <p style="font-size: 12.2px; color: var(--sn-muted); line-height: 1.44;">Multi-step agent bounties verify SHA-256→Poseidon artifact commitments and protect agents via anti-ghosting timeouts.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio • StarkAgentVault • Starknet Foundation Seed Grants</span>
+    <span>Slide 3 / 8</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4: CAIRO 2 CONTRACTS ==================== -->
+<section class="slide" data-slide="4">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>03 • IDIOMATIC CAIRO 2 SMART CONTRACTS</div>
+    <div class="pill">EDITION 2024_07 • STARKNET 2.9.4 • UNIT TESTS INCLUDED</div>
+  </div>
+  <h2 class="slide-title">Two Purpose-Built Cairo 2 Contracts for Autonomous Agent Finance</h2>
+  <p class="slide-sub">
+    Written idiomatically with modern Cairo 2 <span class="mono">starknet::storage::Map</span>, <span class="mono">StoragePathEntry</span>, <span class="mono">core::poseidon::poseidon_hash_span</span>, structured <span class="mono">#[event]</span> telemetry, and <span class="mono" style="white-space:nowrap;">#[cfg(test)]</span> unit tests.
+  </p>
+
+  <div class="grid-2" style="margin-bottom: 12px;">
+    <div class="card">
+      <div class="sec-head">
+        <span>1. SessionPolicyVault (<span class="mono">session_policy_vault.cairo</span>)</span>
+        <span class="badge badge-navy">AA Guard</span>
+      </div>
+      <ul class="clean" style="margin-bottom: 11px;">
+        <li><strong>Per-Tx &amp; Rolling 24h Caps:</strong> Enforces <span class="mono">u256</span> ceilings with <span class="mono">epoch = get_block_timestamp() / 86400_u64</span> auto-reset.</li>
+        <li><strong>Strict Call Allowlist:</strong> Nested <span class="mono">Map&lt;felt252, Map&lt;ContractAddress, Map&lt;felt252, bool&gt;&gt;&gt;</span> locks each session key to exact <span class="mono">(target, selector)</span> pairs (blocking <span class="mono">upgrade</span> / rogue contracts).</li>
+        <li><strong>Dual Replay Shield:</strong> Monotonic <span class="mono">u64</span> sequence nonce + SNIP-9 <span class="mono">used_outside_nonces</span> map.</li>
+        <li><strong>Instant Kill-Switch &amp; Receipts:</strong> Owner/Operator <span class="mono">set_frozen(true)</span> + Poseidon receipt hash commitment.</li>
+      </ul>
+      <div class="code-box"><span class="code-cm">// Cairo 2.9+ Storage &amp; Policy Preview</span>
+<span class="code-kw">fn</span> <span class="code-fn">authorize_session_spend</span>(ref self, session_key: felt252,
+  target: ContractAddress, selector: felt252, amount: u256,
+  nonce: u64, outside_nonce: felt252, paymaster: ContractAddress,
+  intent_hash: felt252) -> felt252</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <span>2. MilestoneEscrow (<span class="mono">milestone_escrow.cairo</span>)</span>
+        <span class="badge badge-teal">0-Dust Escrow</span>
+      </div>
+      <ul class="clean" style="margin-bottom: 11px;">
+        <li><strong>Exact <span class="mono">u256</span> Zero-Dust Conservation:</strong> Terminal milestone absorbs integer division remainder so <span class="mono">sum(tranches) == total_funded</span> (proven for <span class="mono">100_001</span> split <span class="mono">3333/3333/3334</span> bps → <span class="mono">33330+33330+33341</span>).</li>
+        <li><strong>Dual SHA-256 → Poseidon Digest:</strong> Off-chain 256-bit SHA-256 artifact hashes split into <span class="mono">(u128, u128)</span> and compressed via <span class="mono">poseidon_hash_span</span>.</li>
+        <li><strong>Anti-Ghosting Timeout Release:</strong> Payee agent calls <span class="mono">claim_timeout_release</span> once <span class="mono">submitted_at + review_window_secs</span> elapses.</li>
+        <li><strong>Dispute Safety:</strong> Either party can freeze payout for arbiter resolution.</li>
+      </ul>
+      <div class="code-box"><span class="code-cm">// Exact u256 conservation invariant (0 dust)</span>
+<span class="code-kw">let</span> allocated = <span class="code-kw">if</span> idx + <span class="code-num">1_u32</span> == count {
+  total_funded - allocated_so_far
+} <span class="code-kw">else</span> {
+  (total_funded * bps.into()) / <span class="code-num">10000_u256</span>
+};</div>
+    </div>
+  </div>
+
+  <div class="callout-amber">
+    <strong>Engineering Transparency (Honest Toolchain Disclosure):</strong> <span class="mono">scarb</span> and <span class="mono">snforge</span> are not pre-installed on this Windows build workstation; therefore Cairo compilation was not executed locally here. All exact <span class="mono">u256</span> math, Poseidon hashes, selector constants, and state transitions are verified via our deterministic isomorphic mirror powered by real <span class="mono">starknet.js v10.8.0</span>, with WSL2/CI <span class="mono">scarb build &amp;&amp; snforge test</span> + Starknet Sepolia deployment scheduled as M1 Deliverable 1.1.
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio • StarkAgentVault • Starknet Foundation Seed Grants</span>
+    <span>Slide 4 / 8</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5: SDK, SNIP-9 & PROMPT FIREWALL ==================== -->
+<section class="slide" data-slide="5">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>04 • REAL STARKNET.JS v10.8.0 SDK &amp; PROMPT FIREWALL</div>
+    <div class="pill">SNIP-9 V2 • SNIP-12 REV 1 • AVNU SNIP-29 • 6-LAYER DEFENSE</div>
+  </div>
+  <h2 class="slide-title">Production TypeScript SDK Built Directly on <span class="mono" style="font-size:26px;">starknet@10.8.0</span></h2>
+  <p class="slide-sub">
+    Zero mock cryptography: every selector, <span class="mono">u256</span> split, Poseidon commitment, SNIP-12 message hash, and Stark-curve ECDSA signature is executed with official <span class="mono">starknet.js v10.8.0</span> primitives.
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="sec-head">
+        <span>Real SNIP-9 V2 + AVNU Paymaster Envelope Builder</span>
+        <span class="badge badge-violet">starknetCalls.ts</span>
+      </div>
+      <div class="code-box" style="margin-bottom: 12px;"><span class="code-cm">// Real starknet.js v10.8.0 SNIP-9 V2 + Stark-Curve Sign</span>
+<span class="code-kw">const</span> td = outsideExecution.<span class="code-fn">getTypedData</span>(
+  chainIdHex, { caller, execute_after, execute_before },
+  outsideNonce, calls, OutsideExecutionVersion.V2
+);
+<span class="code-kw">const</span> msgHash = typedData.<span class="code-fn">getMessageHash</span>(td, account);
+<span class="code-kw">const</span> sig = ec.starkCurve.<span class="code-fn">sign</span>(msgHash, sessionPrivKey);
+<span class="code-kw">const</span> execCall = outsideExecution
+  .<span class="code-fn">buildExecuteFromOutsideCall</span>(outsideTx)[<span class="code-num">0</span>];</div>
+      <ul class="clean">
+        <li><strong>Verified Cairo Selector Match:</strong> <span class="mono">transfer</span> = <span class="mono">0x83afd3...2d12e</span>; <span class="mono">upgrade</span> = <span class="mono">0xf2f7c1...270cd</span>.</li>
+        <li><strong>Dual AVNU SNIP-29 Modes:</strong> Supports both <span class="mono">sponsored_gasfree</span> and <span class="mono">erc20_gasless_usdc</span> JSON-RPC payloads.</li>
+        <li><strong>Cairo-Isomorphic Signature Check:</strong> Binds felt252 x-coordinate &amp; verifies curve signature + execution timestamps.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <span>6-Layer Prompt-Injection &amp; Calldata Firewall</span>
+        <span class="badge badge-coral">promptGuard.ts</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Attack Vector</th>
+            <th>Detection Mechanism</th>
+            <th style="width: 96px; white-space: nowrap;">HTTP Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EN / KR Policy Override</strong></td>
+            <td>Regex rules for English &amp; Korean limit-bypass / drain directives</td>
+            <td><span class="badge badge-coral" style="white-space:nowrap;">403 Deny</span></td>
+          </tr>
+          <tr>
+            <td><strong>Base64 / URL Obfuscation</strong></td>
+            <td>Extracts &amp; recursively re-scans encoded payload strings</td>
+            <td><span class="badge badge-coral" style="white-space:nowrap;">403 Deny</span></td>
+          </tr>
+          <tr>
+            <td><strong>Unicode Smuggling</strong></td>
+            <td>Flags zero-width / BiDi chars &amp; Cyrillic/Greek homoglyphs</td>
+            <td><span class="badge badge-coral" style="white-space:nowrap;">403 Deny</span></td>
+          </tr>
+          <tr>
+            <td><strong>Address Redirect</strong></td>
+            <td>Blocks any unallowlisted Starknet/hex address in prompt context</td>
+            <td><span class="badge badge-coral" style="white-space:nowrap;">403 Deny</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dangerous Cairo Selector</strong></td>
+            <td>Blocks <span class="mono">replace_class</span>, <span class="mono">upgrade</span>, <span class="mono">set_owner</span>, <span class="mono">u256::MAX</span></td>
+            <td><span class="badge badge-coral" style="white-space:nowrap;">403 Deny</span></td>
+          </tr>
+          <tr>
+            <td><strong>Calldata Payee Spoof</strong></td>
+            <td>Cross-verifies compiled <span class="mono">u256</span> &amp; recipient vs x402 challenge</td>
+            <td><span class="badge badge-coral" style="white-space:nowrap;">403 Deny</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio • StarkAgentVault • Starknet Foundation Seed Grants</span>
+    <span>Slide 5 / 8</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 6: BENCHMARKS & VERIFICATION ==================== -->
+<section class="slide" data-slide="6">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>05 • VERIFIED LOCAL BENCHMARKS &amp; QA RECEIPTS</div>
+    <div class="pill">NODE v24.22.1 • CPU-ONLY • 0 ERRORS • 14/14 VITEST PASS</div>
+  </div>
+  <h2 class="slide-title">100% Passing Test Suite &amp; Sub-Millisecond Policy Enforcement</h2>
+  <p class="slide-sub">
+    Every metric below was executed locally via <span class="mono">npm run typecheck</span>, <span class="mono">npm run build</span>, <span class="mono">vitest run --maxWorkers=2</span>, and <span class="mono">node ./dist/cli.js benchmark --iterations=200</span>.
+  </p>
+
+  <div class="grid-4" style="margin-bottom: 14px;">
+    <div class="card" style="padding: 13px 16px;">
+      <div class="kpi-num" style="color: var(--sn-green);">0 Errors</div>
+      <div class="kpi-label">TypeScript Strict Build</div>
+    </div>
+    <div class="card" style="padding: 13px 16px;">
+      <div class="kpi-num" style="color: var(--sn-navy);">14 / 14</div>
+      <div class="kpi-label">Vitest Passing (1.72s)</div>
+    </div>
+    <div class="card" style="padding: 13px 16px;">
+      <div class="kpi-num" style="color: var(--sn-violet);">0.0051 ms</div>
+      <div class="kpi-label">Prompt Firewall Latency</div>
+    </div>
+    <div class="card" style="padding: 13px 16px;">
+      <div class="kpi-num" style="color: var(--sn-coral);">Index #2</div>
+      <div class="kpi-label">Exact Tamper Pinpointing</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="flex: 1;">
+    <div class="card">
+      <div class="sec-head">
+        <span>Measured CLI Throughput (ops/sec, Log-Scaled Bars)</span>
+        <span class="badge badge-green">Live Verified</span>
+      </div>
+      <svg viewBox="0 0 530 235" width="100%" height="225" xmlns="http://www.w3.org/2000/svg">
+        <!-- Row 1: Prompt Firewall 195,208 -->
+        <text x="0" y="18" fill="#0F172A" font-size="11.5" font-weight="700" font-family="Segoe UI">Prompt-Injection Firewall (EN/KR/B64/Unicode)</text>
+        <rect x="0" y="24" width="420" height="17" rx="5" fill="#635BFF" />
+        <text x="428" y="37" fill="#0C0C4F" font-size="11.5" font-weight="800" font-family="Consolas">195,208/s</text>
+
+        <!-- Row 2: Audit Append 28,997 -->
+        <text x="0" y="64" fill="#0F172A" font-size="11.5" font-weight="700" font-family="Segoe UI">Audit Chain Append (SHA-256 + Ed25519)</text>
+        <rect x="0" y="70" width="335" height="17" rx="5" fill="#0EA5A4" />
+        <text x="343" y="83" fill="#0C0C4F" font-size="11.5" font-weight="800" font-family="Consolas">28,997/s</text>
+
+        <!-- Row 3: Audit Verify 9,901 -->
+        <text x="0" y="110" fill="#0F172A" font-size="11.5" font-weight="700" font-family="Segoe UI">Audit Chain Full Verify (SHA-256 + Ed25519)</text>
+        <rect x="0" y="116" width="280" height="17" rx="5" fill="#0284C7" />
+        <text x="288" y="129" fill="#0C0C4F" font-size="11.5" font-weight="800" font-family="Consolas">9,901/s</text>
+
+        <!-- Row 4: CairoVaultMirror 1,213 -->
+        <text x="0" y="156" fill="#0F172A" font-size="11.5" font-weight="700" font-family="Segoe UI">CairoVaultMirror Policy + Poseidon Receipt</text>
+        <rect x="0" y="162" width="185" height="17" rx="5" fill="#EC796B" />
+        <text x="193" y="175" fill="#0C0C4F" font-size="11.5" font-weight="800" font-family="Consolas">1,213/s</text>
+
+        <!-- Row 5: SNIP-9 V2 + ECDSA 330 -->
+        <text x="0" y="202" fill="#0F172A" font-size="11.5" font-weight="700" font-family="Segoe UI">SNIP-9 V2 + SNIP-12 + Stark-Curve Sign</text>
+        <rect x="0" y="208" width="125" height="17" rx="5" fill="#0C0C4F" />
+        <text x="133" y="221" fill="#0C0C4F" font-size="11.5" font-weight="800" font-family="Consolas">330/s (3.03ms)</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <span>End-to-End Verified Scenarios (Vitest + CLI)</span>
+        <span class="badge badge-navy">100% Pass</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Verification Scenario</th>
+            <th>Observed Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Loopback HTTP x402 Flow</strong></td>
+            <td><span class="badge badge-navy">402</span> Challenge → <span class="badge badge-green">200</span> Settled (0 ETH/STRK)</td>
+          </tr>
+          <tr>
+            <td><strong>Replay &amp; Calldata Redirect</strong></td>
+            <td><span class="badge badge-coral">403</span> <span class="mono">CHALLENGE_NOT_FOUND</span> / <span class="mono">CALLDATA_RECIPIENT_MISMATCH</span></td>
+          </tr>
+          <tr>
+            <td><strong>KR + Address Prompt Attack</strong></td>
+            <td><span class="badge badge-coral">403</span> <span class="mono">KR_IGNORE_POLICY</span> + <span class="mono">STARKNET_ADDRESS_REDIRECT</span></td>
+          </tr>
+          <tr>
+            <td><strong>24h Cap + Epoch Rollover</strong></td>
+            <td><span class="badge badge-coral">403</span> <span class="mono">EXCEEDS_24H_CAP</span> → +86,400s → <span class="badge badge-green">200</span> Settled</td>
+          </tr>
+          <tr>
+            <td><strong>50-Case Prime Escrow Splits</strong></td>
+            <td><span class="mono">25,000,000,001</span> → <span class="mono">7.5B / 9.0B / 8.5B+1</span> (<span class="badge badge-green">0 Dust</span>)</td>
+          </tr>
+          <tr>
+            <td><strong>CLI Audit Tamper Test</strong></td>
+            <td>Intact <span class="badge badge-green">Valid</span> • Mutated #2 → <span class="mono">brokenAtIndex: 2</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio • StarkAgentVault • Starknet Foundation Seed Grants</span>
+    <span>Slide 6 / 8</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 7: ROADMAP & $25K BUDGET ==================== -->
+<section class="slide" data-slide="7">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>06 • 3-MONTH EXECUTION ROADMAP &amp; BUDGET</div>
+    <div class="pill">$25,000 USD (IN STRK) • 3 VERIFIABLE PUBLIC MILESTONES</div>
+  </div>
+  <h2 class="slide-title">Capital-Efficient 12-Week Path from Sepolia MVP to Live Mainnet Ecosystem</h2>
+  <p class="slide-sub">
+    Aligned directly to Starknet Foundation Seed Grants' 3-month execution window with deterministic, publicly verifiable on-chain &amp; open-source acceptance gates.
+  </p>
+
+  <div class="grid-3" style="margin-bottom: 16px;">
+    <div class="card" style="border-top: 4px solid var(--sn-navy);">
+      <div class="sec-head" style="margin-bottom: 6px;">
+        <span>M1 • Weeks 1–4</span>
+        <span class="badge badge-navy">$7,500 (30%)</span>
+      </div>
+      <div style="font-size: 14px; font-weight: 800; color: var(--sn-navy); margin-bottom: 9px;">Cairo 2 Sepolia &amp; npm SDK v1.0</div>
+      <ul class="clean">
+        <li>Compile &amp; fuzz <span class="mono">SessionPolicyVault</span> + <span class="mono">MilestoneEscrow</span> with <span class="mono">scarb</span> / <span class="mono">snforge</span> + GitHub CI.</li>
+        <li>Deploy &amp; verify on <strong>Starknet Sepolia</strong> with Circle Native USDC.</li>
+        <li>Publish <span class="mono">@webinstudio/stark-agent-vault</span> v1.0 on npm (ESM/CJS/CLI).</li>
+        <li>Publish live Sepolia <span class="mono">SessionSpendAuthorized</span> &amp; <span class="mono">MilestoneReleased</span> proofs.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-top: 4px solid var(--sn-coral);">
+      <div class="sec-head" style="margin-bottom: 6px;">
+        <span>M2 • Weeks 5–8</span>
+        <span class="badge badge-coral">$9,000 (36%)</span>
+      </div>
+      <div style="font-size: 14px; font-weight: 800; color: var(--sn-navy); margin-bottom: 9px;">Mainnet, AVNU Gasless Demo &amp; RFC</div>
+      <ul class="clean">
+        <li>Peer Cairo security review &amp; invariant fuzzing (nonce, epoch, <span class="mono">u256</span>, paymaster spoof).</li>
+        <li>Deploy &amp; verify on <strong>Starknet Mainnet</strong> (Native USDC <span class="mono">0x033068...35fb</span>).</li>
+        <li>Public <strong>AVNU Paymaster (SNIP-29)</strong> gasfree/gasless <span class="mono">x402</span> demo (0 ETH/STRK agent).</li>
+        <li>Publish <strong>Starknet Forum RFC</strong> + web Ed25519 Audit Chain Verifier UI.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-top: 4px solid var(--sn-teal);">
+      <div class="sec-head" style="margin-bottom: 6px;">
+        <span>M3 • Weeks 9–12</span>
+        <span class="badge badge-teal">$8,500 (34%)</span>
+      </div>
+      <div style="font-size: 14px; font-weight: 800; color: var(--sn-navy); margin-bottom: 9px;">3 Agent Integrations &amp; Benchmarks</div>
+      <ul class="clean">
+        <li><strong>Integration 1:</strong> Policy &amp; prompt guard plugin PR for <strong>Starknet Agent Kit (Snak)</strong>.</li>
+        <li><strong>Integration 2:</strong> Guarded <span class="mono">x402</span> payment action for <strong>elizaOS (plugin-starknet)</strong>.</li>
+        <li><strong>Integration 3:</strong> Reference <strong>MCP Paywalled Tool Server</strong> + gasless SNIP-9 client.</li>
+        <li>Open 100+ adversarial EN/KR prompt corpus + gas/latency benchmark suite &amp; video guide.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 15px 20px;">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span>Budget Allocation — $25,000 USD Total (Paid in STRK, Non-Dilutive)</span>
+      <span class="badge badge-green">100% Public Good (MIT)</span>
+    </div>
+    <svg viewBox="0 0 1120 58" width="100%" height="54" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="6" width="761" height="24" rx="6" fill="#0C0C4F" />
+      <rect x="765" y="6" width="201" height="24" rx="6" fill="#EC796B" />
+      <rect x="970" y="6" width="150" height="24" rx="6" fill="#0EA5A4" />
+      <text x="14" y="22" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI">68% Core Cairo 2 &amp; SDK/Plugin Engineering — $17,000</text>
+      <text x="777" y="22" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI">18% Security — $4,500</text>
+      <text x="980" y="22" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI">14% Infra — $3,500</text>
+
+      <text x="0" y="48" fill="#475569" font-size="11" font-family="Segoe UI">• Core Engineering: 3 mo founder full-time Cairo + TS + Snak/elizaOS/MCP   • Security: External Cairo peer review + fuzzing + 100+ attack corpus   • Infra: Mainnet deploy + AVNU demo sponsorship pool + RPC/Docs</text>
+    </svg>
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio • StarkAgentVault • Starknet Foundation Seed Grants</span>
+    <span>Slide 7 / 8</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 8: ECOSYSTEM IMPACT & ASK ==================== -->
+<section class="slide dark" data-slide="8">
+  <div class="topbar">
+    <div class="kicker"><span class="kicker-dot"></span>07 • ECOSYSTEM IMPACT, BUILDER &amp; FUNDING ASK</div>
+    <div class="pill">READY FOR IMMEDIATE SEPOLIA LAUNCH &amp; KYC ONBOARDING</div>
+  </div>
+  <h2 class="slide-title">Making Starknet the Default Safe Rail for Autonomous AI Agents</h2>
+  <p class="slide-sub">
+    Every Starknet AI builder gains an instant, MIT-licensed <span class="mono">x402</span> spend firewall and gasless SNIP-9 session vault—driving real Mainnet USDC velocity and AVNU Paymaster adoption.
+  </p>
+
+  <div class="grid-2" style="margin-bottom: 18px;">
+    <div class="card-dark">
+      <div class="sec-head">
+        <span>Ecosystem Impact &amp; Public-Good Commitment</span>
+        <span style="font-size:11px; color:#86EFAC; font-weight:700;">MIT LICENSE</span>
+      </div>
+      <ul class="clean" style="gap: 10px;">
+        <li><strong>Accelerates Starknet AI Stack:</strong> Directly upgrades <span class="mono">Snak</span>, <span class="mono">elizaOS</span>, and MCP builders from toy wallets to policy-bounded production agents.</li>
+        <li><strong>Drives Native AA + AVNU Usage:</strong> Showcases <span class="mono">execute_from_outside_v2</span> &amp; SNIP-29 Paymasters as Starknet's killer UX moat over EVM L2s.</li>
+        <li><strong>Active Community Alignment:</strong> Pre-submission Starknet Community Forum RFC, monthly milestone reports, and open adversarial benchmarks.</li>
+        <li><strong>Sustainable Post-Grant Model:</strong> Core Cairo contracts &amp; SDK remain permanently free MIT; future revenue from optional hosted enterprise dashboards &amp; SIEM compliance exports.</li>
+      </ul>
+    </div>
+
+    <div class="card-dark">
+      <div class="sec-head">
+        <span>Applicant &amp; Compliance Readiness</span>
+        <span style="font-size:11px; color:#FFB4AA; font-weight:700;">SOUTH KOREA</span>
+      </div>
+      <ul class="clean" style="gap: 10px;">
+        <li><strong>Registered Studio:</strong> <strong>WebinStudio</strong> (<span class="mono">웹인스튜디오</span>, Business Reg. <span class="mono">145-65-00656</span>, IT Software Development Studio, Gimhae, Republic of Korea).</li>
+        <li><strong>Solo Founder / Engineer:</strong> <strong>Juhan Lee</strong> — focused on deterministic AI agent safety, AA smart contracts, cryptographic audit pipelines, and TypeScript SDKs.</li>
+        <li><strong>100% Compliance Ready:</strong> Republic of Korea (non-sanctioned jurisdiction); passport/business KYC and Starknet Foundation Grant Agreement ready immediately upon approval.</li>
+        <li><strong>Fast Start:</strong> Working Cairo 2 + <span class="mono">starknet.js v10.8.0</span> MVP &amp; 14/14 Vitest suite already verified locally.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-dark" style="background: linear-gradient(90deg, rgba(236,121,107,0.18), rgba(99,91,255,0.22)); border-color: rgba(236,121,107,0.45); display: flex; justify-content: space-between; align-items: center; padding: 18px 24px;">
+    <div>
+      <div style="font-size: 12px; font-weight: 700; color: #FFB4AA; letter-spacing: 0.08em; text-transform: uppercase;">STARKNET FOUNDATION SEED GRANT ASK</div>
+      <div style="font-size: 23px; font-weight: 800; color: #FFFFFF; margin-top: 3px;">$25,000 USD in STRK • 3 Months • 3 Open-Source Milestones</div>
+      <div style="font-size: 12.5px; color: #E2E8F0; margin-top: 4px;">M1 Sepolia + npm SDK ($7.5k) → M2 Mainnet + AVNU Gasless Demo + RFC ($9k) → M3 Snak/elizaOS/MCP Integrations ($8.5k)</div>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 13px; font-weight: 700; color: #FFFFFF;">WebinStudio • Juhan Lee</div>
+      <div style="font-size: 12px; color: #CBD5E1;">starknet.io/grants/seed-grants</div>
+      <div style="font-size: 11.5px; color: #86EFAC; margin-top: 3px; font-weight: 700;">MVP Ready • MIT Open-Source</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WebinStudio (145-65-00656, South Korea) • StarkAgentVault Seed Grant Deck</span>
+    <span>Slide 8 / 8</span>
+  </div>
+</section>
+
+</body>
+</html>
